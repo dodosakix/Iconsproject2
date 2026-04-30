@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #F7FAF9;
+  color: #0B1220;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*:focus-visible {
+  outline: 2px solid #0F766E;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.mic-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(15, 118, 110, 0.35);
+  animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  z-index: -1;
+}
+
+@layer components {
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-ink-100 bg-white text-base text-ink-900 transition;
+  }
+  .input:focus {
+    outline: none;
+    @apply border-teal-700;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-teal-700 text-white px-5 py-2.5 rounded-full font-semibold transition hover:bg-teal-800 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center bg-white text-teal-800 border border-teal-200 px-5 py-2.5 rounded-full font-semibold transition hover:bg-teal-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center text-ink-500 px-5 py-2.5 rounded-full font-medium transition hover:bg-ink-100;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+}
